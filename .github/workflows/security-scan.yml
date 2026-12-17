@@ -1,0 +1,22 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install bandit safety
+      - run: bandit -r backend/apps -ll || true
+      - name: npm audit
+        working-directory: frontend
+        run: npm audit --audit-level=high || true

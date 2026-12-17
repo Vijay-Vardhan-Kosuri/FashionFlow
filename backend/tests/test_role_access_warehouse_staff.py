@@ -1,0 +1,10 @@
+import pytest
+from rest_framework.test import APIClient
+
+@pytest.mark.django_db
+def test_warehouse_staff_authorized_endpoint(make_user):
+    user = make_user("warehouse_staff@test.local", role_code="warehouse_staff", user_type="employee")
+    client = APIClient()
+    client.force_authenticate(user=user)
+    res = client.get("/api/v1/inventory/")
+    assert res.status_code == 200
